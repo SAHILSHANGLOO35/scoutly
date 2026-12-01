@@ -1,8 +1,8 @@
 import { Router } from "express"
-import { conversation } from "../../controllers/chat/chat.controller"
+import { conversation, followUp } from "../../controllers/chat/chat.controller"
 
 export const chatRouter = Router()
 
 chatRouter.post("/scoutly", conversation)
 
-chatRouter.post("/scoutly_follow_up")
+chatRouter.post("/scoutly_follow_up", followUp)
