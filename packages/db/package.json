@@ -1,0 +1,27 @@
+{
+  "name": "@scoutly/db",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/prisma/db.ts"
+  },
+  "devDependencies": {
+    "@prisma/cli-engine": "0.10.4",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "prisma": "^8.0.0-rc.36"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@prisma/orm-postgres": "^8.0.0-rc.25",
+    "@scoutly/db": "workspace:*",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  },
+  "scripts": {
+    "contract:emit": "prisma contract emit"
+  }
+}
