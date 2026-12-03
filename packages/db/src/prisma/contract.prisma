@@ -1,14 +1,14 @@
 // use prisma-8
-
 model User {
-  id            String         @id @onCreate(uuid())
-  email         String         @unique
-  fullName      String
-  avatarUrl     String?
-  provider      AuthProvider
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @onCreate(now()) @onUpdate(now())
-  conversations Conversation[]
+  id             String         @id @onCreate(uuid())
+  email          String         @unique
+  fullName       String
+  avatarUrl      String?
+  provider       AuthProvider
+  supabaseAuthId String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @onCreate(now()) @onUpdate(now())
+  conversations  Conversation[]
 }
 
 model Conversation {
@@ -18,17 +18,17 @@ model Conversation {
   userId   String
   messages Message[]
 
-  user User @relation(fields: [userId], references: [id])
+  user     User      @relation(fields: [userId], references: [id])
 }
 
 model Message {
-  id             Int         @id @default(autoincrement())
+  id             Int          @id @default(autoincrement())
   content        String
   role           MessageRole
   conversationId String
-  createdAt      DateTime    @default(now())
+  createdAt      DateTime     @default(now())
 
-  conversation Conversation @relation(fields: [conversationId], references: [id])
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
 }
 
 enum MessageRole {

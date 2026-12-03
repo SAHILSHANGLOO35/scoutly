@@ -272,6 +272,13 @@
                   "plane": "domain"
                 }
               },
+              "supabaseAuthId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -319,6 +326,9 @@
                 },
                 "provider": {
                   "column": "provider"
+                },
+                "supabaseAuthId": {
+                  "column": "supabaseAuthId"
                 },
                 "updatedAt": {
                   "column": "updatedAt"
@@ -540,6 +550,11 @@
                     "plane": "storage"
                   }
                 },
+                "supabaseAuthId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -586,7 +601,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "221287aa436753c13fae7d1a9470bff68f6da37a88b2d6b0f2d7f67062fbc30c"
+    "storageHash": "16bf87671e16a58160b108880eef3a7a6ba79e534caae8831d3f7af8b0593cb6"
   },
   "execution": {
     "executionHash": "665b9f5d0e14b00d701f563f35180d619e7fd28199849a5211d803d118bbad87",
