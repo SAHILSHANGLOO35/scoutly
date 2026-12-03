@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import { chatRouter } from "./api/routes/chat/chat.route"
+import { authRouter } from "./api/routes/auth/auth.route"
 
 const app = express()
 app.use(
@@ -18,6 +19,7 @@ app.get("/health", (_, res) => {
   })
 })
 
+app.use("/api/v1/google", authRouter)
 app.use("/api/v1/ask", chatRouter)
 
 async function main() {

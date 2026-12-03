@@ -55,8 +55,8 @@
     "packages/db": {
       "name": "@scoutly/db",
       "dependencies": {
-        "@scoutly/db": ".",
         "@prisma/orm-postgres": "^8.0.0-rc.25",
+        "@scoutly/db": ".",
         "dotenv": "^18.0.10",
         "pg": "^8.23.1",
       },
