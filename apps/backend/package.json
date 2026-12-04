@@ -15,11 +15,12 @@
   },
   "dependencies": {
     "@openrouter/sdk": "^1.5.151",
+    "@scoutly/db": "*",
+    "@supabase/supabase-js": "^2.120.0",
     "@tavily/core": "^1.1.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "cors": "^2.8.6",
-    "express": "^5.3.0",
-    "@scoutly/db": "*"
+    "express": "^5.3.0"
   }
 }

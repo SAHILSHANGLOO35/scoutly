@@ -2,6 +2,14 @@ import type { Request, Response } from "express"
 import { client } from "../../services/tavily.service"
 import { generateAnswer } from "../../services/llm.service"
 
+export const getConversations = async (req: Request, res: Response) => {
+  res.json({
+    userId: req.userId,
+  })
+}
+
+export const conversationById = async (req: Request, res: Response) => {}
+
 export const conversation = async (req: Request, res: Response) => {
   // Step 1 - Get and validate the user's query
   const query = req.body?.query

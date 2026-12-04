@@ -1,8 +1,19 @@
 import { Router } from "express"
-import { conversation, followUp } from "../../controllers/chat/chat.controller"
+import {
+  conversation,
+  conversationById,
+  followUp,
+  getConversations,
+} from "../../controllers/chat/chat.controller"
+import { middleware } from "../../middlewares/middleware"
 
 export const chatRouter = Router()
 
-chatRouter.post("/scoutly", conversation)
+// Past conversations
+chatRouter.get("/conversations", middleware, getConversations)
 
-chatRouter.post("/scoutly_follow_up", followUp)
+chatRouter.get("/conversation/:conversationId", middleware, conversationById)
+
+chatRouter.post("/conversation", middleware, conversation)
+
+chatRouter.post("/conversation/follow_up", middleware, followUp)
