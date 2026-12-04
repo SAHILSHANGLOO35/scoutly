@@ -20,7 +20,7 @@ app.get("/health", (_, res) => {
 })
 
 app.use("/api/v1/google", authRouter)
-app.use("/api/v1/ask", chatRouter)
+app.use("/api/v1/ask/scoutly", chatRouter)
 
 async function main() {
   try {
