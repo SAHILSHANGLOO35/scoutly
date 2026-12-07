@@ -9,11 +9,16 @@ import { middleware } from "../../middlewares/middleware"
 
 export const chatRouter = Router()
 
-// Past conversations
-chatRouter.get("/conversations", middleware, getConversations)
+chatRouter.use(middleware)
 
-chatRouter.get("/conversation/:conversationId", middleware, conversationById)
+// Get past conversations
+chatRouter.get("/conversations", getConversations)
 
-chatRouter.post("/conversation", middleware, conversation)
+// Start a new conversation
+chatRouter.post("/conversations", conversation)
 
-chatRouter.post("/conversation/follow_up", middleware, followUp)
+// Get a specific conversation with messages
+chatRouter.get("/conversations/:conversationId", conversationById)
+
+// Continue an existing conversation
+chatRouter.post("/conversations/:conversationId/messages", followUp)

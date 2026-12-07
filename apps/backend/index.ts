@@ -1,13 +1,13 @@
 import express from "express"
 import cors from "cors"
 import { chatRouter } from "./api/routes/chat/chat.route"
-import { authRouter } from "./api/routes/auth/auth.route"
 
 const app = express()
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
-    credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization"],
+    exposedHeaders: ["X-Conversation-Id"],
   })
 )
 app.use(express.json())
@@ -19,7 +19,6 @@ app.get("/health", (_, res) => {
   })
 })
 
-app.use("/api/v1/google", authRouter)
 app.use("/api/v1/ask/scoutly", chatRouter)
 
 async function main() {

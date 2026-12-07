@@ -51,6 +51,16 @@
         "models": {
           "Conversation": {
             "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -70,6 +80,16 @@
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "userId": {
@@ -115,6 +135,9 @@
             },
             "storage": {
               "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -123,6 +146,9 @@
                 },
                 "title": {
                   "column": "title"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
                 },
                 "userId": {
                   "column": "userId"
@@ -158,6 +184,13 @@
                   }
                 }
               },
+              "followUps": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/json@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -176,6 +209,13 @@
                   "entityName": "MessageRole",
                   "namespaceId": "public",
                   "plane": "domain"
+                }
+              },
+              "sources": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/json@1",
+                  "kind": "scalar"
                 }
               }
             },
@@ -208,11 +248,17 @@
                 "createdAt": {
                   "column": "createdAt"
                 },
+                "followUps": {
+                  "column": "followUps"
+                },
                 "id": {
                   "column": "id"
                 },
                 "role": {
                   "column": "role"
+                },
+                "sources": {
+                  "column": "sources"
                 }
               },
               "namespaceId": "public",
@@ -349,6 +395,18 @@
           "table": {
             "Conversation": {
               "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -363,6 +421,14 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "userId": {
                   "codecId": "pg/text@1",
@@ -398,6 +464,15 @@
                   ],
                   "name": "Conversation_userId_idx_a489d58a",
                   "prefix": "Conversation_userId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "userId",
+                    "updatedAt"
+                  ],
+                  "name": "Conversation_userId_updatedAt_idx_42f5280d",
+                  "prefix": "Conversation_userId_updatedAt_idx",
                   "unique": false
                 }
               ],
@@ -439,6 +514,11 @@
                     "precision": 3
                   }
                 },
+                "followUps": {
+                  "codecId": "pg/json@1",
+                  "dataType": "pg/json",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -458,6 +538,11 @@
                     "namespaceId": "public",
                     "plane": "storage"
                   }
+                },
+                "sources": {
+                  "codecId": "pg/json@1",
+                  "dataType": "pg/json",
+                  "nullable": true
                 }
               },
               "foreignKeys": [
@@ -482,6 +567,15 @@
                 }
               ],
               "indexes": [
+                {
+                  "columns": [
+                    "conversationId",
+                    "id"
+                  ],
+                  "name": "Message_conversationId_id_idx_43aff5d1",
+                  "prefix": "Message_conversationId_id_idx",
+                  "unique": false
+                },
                 {
                   "columns": [
                     "conversationId"
@@ -606,10 +700,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e656afc8888ed0034a09c98fbd74286b3ae79446065584be07999d2a2adcc3cb"
+    "storageHash": "6a9a9318d15dd6e7c560c74662f8727a4565dcb0b3e478e12189540307910390"
   },
   "execution": {
-    "executionHash": "665b9f5d0e14b00d701f563f35180d619e7fd28199849a5211d803d118bbad87",
+    "executionHash": "c71a953e8cf70fe5b0fc88301c472b42ad2cc0a21b411dd8090b8460aafbe355",
     "mutations": {
       "defaults": [
         {
@@ -620,6 +714,27 @@
           "ref": {
             "entry": "Conversation",
             "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "Conversation",
+            "field": "updatedAt",
             "namespace": "public"
           }
         },

@@ -8,26 +8,39 @@ interface SearchSource {
   url: string
   content: string
   score: number
-  favicon?: string
+  favicon?: string | null
+}
+
+export interface HistoryMessage {
+  role: "User" | "Assistant"
+  content: string
 }
 
 interface GenerateAnswerParams {
   query: string
   webSearchResult: SearchSource[]
+  history?: HistoryMessage[]
   res: Response
 }
 
 export async function generateAnswer({
   query,
   webSearchResult,
+  history = [],
   res,
 }: GenerateAnswerParams): Promise<string> {
-  // 1. Prepare the prompt with web search context
+  // Limit the amount of history sent to the model
+  const conversationHistory = history.slice(-12).map((message) => ({
+    role: message.role,
+    content: message.content.slice(0, 6000),
+  }))
+
   const userPrompt = PROMPT_TEMPLATE.replace(
-    /\{\{WEB_SEARCH_RESULTS\}\}|\{\{USER_QUERY\}\}/g,
-    (placeholder) =>
-      placeholder === "{{WEB_SEARCH_RESULTS}}"
-        ? JSON.stringify(
+    /\{\{WEB_SEARCH_RESULTS\}\}|\{\{USER_QUERY\}\}|\{\{CONVERSATION_HISTORY\}\}/g,
+    (placeholder) => {
+      switch (placeholder) {
+        case "{{WEB_SEARCH_RESULTS}}":
+          return JSON.stringify(
             webSearchResult.map(({ id, title, url, content }) => ({
               id,
               title,
@@ -35,10 +48,19 @@ export async function generateAnswer({
               content,
             }))
           )
-        : query
+
+        case "{{CONVERSATION_HISTORY}}":
+          return JSON.stringify(conversationHistory)
+
+        case "{{USER_QUERY}}":
+          return query
+
+        default:
+          return placeholder
+      }
+    }
   )
 
-  // 2. Initialize the OpenRouter stream
   const stream = await openrouter.responses.send({
     responsesRequest: {
       model: process.env.OPENROUTER_MODEL!,
@@ -53,12 +75,10 @@ export async function generateAnswer({
   }
 
   let fullAnswer = ""
-  let completed = false
 
-  // 3. Stream the answer directly to the client
   for await (const event of stream) {
     if (res.destroyed || res.writableEnded) {
-      break
+      throw new Error("Client disconnected")
     }
 
     if (event.type === "response.output_text.delta") {
@@ -67,9 +87,7 @@ export async function generateAnswer({
     }
 
     if (event.type === "response.completed") {
-      completed = true
-      console.log("LLM generation completed")
-      break
+      return fullAnswer
     }
 
     if (event.type === "response.failed") {
@@ -81,11 +99,5 @@ export async function generateAnswer({
     }
   }
 
-  // 4. Verify successful completion
-  if (!completed && !res.destroyed && !res.writableEnded) {
-    throw new Error("LLM stream ended unexpectedly")
-  }
-
-  // 5. Return the complete answer for future persistence
-  return fullAnswer
+  throw new Error("LLM stream ended unexpectedly")
 }
