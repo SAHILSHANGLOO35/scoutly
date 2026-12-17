@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import { chatRouter } from "./api/routes/chat/chat.route"
+import { db } from "@scoutly/db"
 
 const app = express()
 app.use(
@@ -23,7 +24,15 @@ app.use("/api/v1/ask/scoutly", chatRouter)
 
 async function main() {
   try {
-    // TODO await prisma connect
+    const databaseUrl = process.env.DATABASE_URL
+
+    if (!databaseUrl) {
+      throw new Error(
+        "DATABASE_URL is not set. Add your Postgres connection string to apps/backend/.env."
+      )
+    }
+
+    await db.connect({ url: databaseUrl })
 
     console.log("DB connected successfully.")
 
@@ -32,7 +41,7 @@ async function main() {
     })
   } catch (error) {
     console.error("Error connecting to DB: ", error)
-    process.exit()
+    process.exit(1)
   }
 }
 
