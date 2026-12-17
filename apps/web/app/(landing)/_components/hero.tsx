@@ -1,4 +1,5 @@
 import { Container } from "./container"
+import AuthLink from "./auth-link"
 
 export default function Hero() {
   return (
@@ -18,11 +19,11 @@ export default function Hero() {
           Get clear answers from the web with sources you can trust.
         </div>
 
-        <button className="mt-8 cursor-pointer rounded-full border border-white/20 bg-linear-to-b from-neutral-700 to-neutral-950 px-8 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_5px_rgba(0,0,0,0.3)] transition-all duration-150 active:translate-y-px">
+        <AuthLink className="mt-8 inline-block cursor-pointer rounded-full border border-white/20 bg-linear-to-b from-neutral-700 to-neutral-950 px-8 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_5px_rgba(0,0,0,0.3)] transition-all duration-150 active:translate-y-px">
           <span className="inline-block transition-transform duration-150">
             Explore Scoutly
           </span>
-        </button>
+        </AuthLink>
       </div>
     </Container>
   )

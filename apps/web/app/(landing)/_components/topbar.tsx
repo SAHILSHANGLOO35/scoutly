@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Container } from "./container"
 import { User } from "@/public/icons/user"
-import Link from "next/link"
+import AuthLink from "./auth-link"
 
 export default function Topbar() {
   return (
@@ -27,15 +27,12 @@ export default function Topbar() {
           <h2 className="text-xl font-semibold tracking-tight">scoutly</h2>
         </div>
 
-        <Link
-          href="/signin"
-          className="flex cursor-pointer gap-2 rounded-full border border-white/20 bg-linear-to-b from-neutral-700 to-neutral-950 px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_5px_rgba(0,0,0,0.3)] transition-all duration-150 active:translate-y-px"
-        >
+        <AuthLink className="flex cursor-pointer gap-2 rounded-full border border-white/20 bg-linear-to-b from-neutral-700 to-neutral-950 px-5 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_5px_rgba(0,0,0,0.3)] transition-all duration-150 active:translate-y-px">
           <User className="size-5" />
           <span className="inline-block transition-transform duration-150">
             Sign In
           </span>
-        </Link>
+        </AuthLink>
       </nav>
     </Container>
   )
