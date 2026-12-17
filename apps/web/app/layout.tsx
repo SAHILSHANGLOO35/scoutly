@@ -4,7 +4,7 @@ import { Inter, Manrope } from "next/font/google"
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
-export const fontInter = Inter({
+const fontInter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
@@ -24,6 +24,27 @@ export const metadata: Metadata = {
   description:
     "Ask anything. Scoutly searches the live web, weighs the sources, and writes you a clear, cited answer with smarter follow-up questions.",
   applicationName: "Scoutly",
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      {
+        media: "(prefers-color-scheme: light)",
+        url: "/favicon-light-32x32.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+      {
+        media: "(prefers-color-scheme: dark)",
+        url: "/favicon-32x32.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 }
 
 export default function RootLayout({
