@@ -6,7 +6,11 @@ import axios from "axios"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
-export default function ConversationPage() {
+export default function WorkspaceLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   const [user, setUser] = useState<User | null>(null)
   const navigate = useRouter()
 
@@ -78,6 +82,7 @@ export default function ConversationPage() {
           </button>
         </div>
       )}
+      {children}
     </div>
   )
 }

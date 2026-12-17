@@ -1,17 +1,30 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Inter, Manrope } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
-const fontSans = Geist({
+export const fontInter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
+  display: "swap",
 })
 
-const fontMono = Geist_Mono({
+const fontManrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-manrope",
+  display: "swap",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: "Scoutly - Your next-level research engine",
+    template: "%s · Scoutly",
+  },
+  description:
+    "Ask anything. Scoutly searches the live web, weighs the sources, and writes you a clear, cited answer with smarter follow-up questions.",
+  applicationName: "Scoutly",
+}
 
 export default function RootLayout({
   children,
@@ -22,9 +35,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased`}
+      className={`${fontInter.variable} ${fontManrope.variable} font-inter antialiased`}
     >
-      <body>
+      <body className="font-sans antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
