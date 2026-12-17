@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Manrope } from "next/font/google"
+import { Geist, Inter, Manrope } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -13,6 +13,12 @@ const fontInter = Inter({
 const fontManrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+})
+
+const fontGeist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
   display: "swap",
 })
 
@@ -56,7 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontInter.variable} ${fontManrope.variable} font-inter antialiased`}
+      className={`${fontInter.variable} ${fontManrope.variable} ${fontGeist.variable} font-inter antialiased`}
     >
       <body className="font-sans antialiased">
         <ThemeProvider>{children}</ThemeProvider>

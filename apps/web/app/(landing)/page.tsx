@@ -12,7 +12,7 @@ export default function Landing() {
         fill
         priority
         sizes="100vw"
-        className="dark pointer-events-none object-cover object-bottom"
+        className="pointer-events-none block object-cover object-bottom dark:hidden"
       />
 
       {/* Dark mode background */}
