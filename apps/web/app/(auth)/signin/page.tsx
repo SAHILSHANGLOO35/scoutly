@@ -60,11 +60,13 @@ export default function Signin() {
 
         <Link
           href="/"
+          draggable={false}
           className="relative z-10 flex w-fit items-center justify-center gap-2 rounded-sm text-lg font-semibold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6258d9] dark:focus-visible:outline-[#aaa2ff]"
         >
           <Image
             src="/images/logo-light.png"
             alt=""
+            draggable={false}
             width={38}
             height={38}
             className="dark:hidden"
@@ -72,6 +74,7 @@ export default function Signin() {
           <Image
             src="/images/logo-dark.png"
             alt=""
+            draggable={false}
             width={38}
             height={38}
             className="hidden dark:block"
@@ -120,11 +123,13 @@ export default function Signin() {
         <div className="mx-auto w-full max-w-105">
           <Link
             href="/"
+            draggable={false}
             className="mx-auto mb-8 flex w-fit items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6258d9] dark:focus-visible:outline-[#aaa2ff]"
           >
             <Image
               src="/images/logo-light.png"
               alt=""
+              draggable={false}
               width={38}
               height={38}
               className="dark:hidden"
@@ -132,6 +137,7 @@ export default function Signin() {
             <Image
               src="/images/logo-dark.png"
               alt=""
+              draggable={false}
               width={38}
               height={38}
               className="hidden dark:block"
