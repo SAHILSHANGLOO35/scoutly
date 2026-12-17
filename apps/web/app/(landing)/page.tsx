@@ -4,7 +4,7 @@ import Hero from "./_components/hero"
 
 export default function Landing() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#faf9ff] dark:bg-[#090910]">
+    <main className="relative min-h-dvh overflow-hidden bg-[#faf9ff] dark:bg-[#090910]">
       {/* Light mode background */}
       <Image
         src="/images/hero-light.png"
