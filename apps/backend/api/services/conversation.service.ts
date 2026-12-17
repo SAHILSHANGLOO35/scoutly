@@ -70,7 +70,7 @@ export async function createConversation(
   return await db.transaction(async (tx) => {
     const conversation = await tx.orm.public.Conversation.create({
       title,
-      slug: `${slug || "chat"}-${randomUUID}`,
+      slug: `${slug || "chat"}-${randomUUID()}`,
       userId: user.id,
     })
 
