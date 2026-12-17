@@ -164,6 +164,10 @@
     margin: 0;
     padding: 0;
   }
+  html,
+  body {
+    touch-action: pan-x pan-y;
+  }
 
   body {
     @apply bg-background text-foreground;
