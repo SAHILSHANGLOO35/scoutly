@@ -64,7 +64,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${fontInter.variable} ${fontManrope.variable} ${fontGeist.variable} font-inter antialiased`}
     >
-      <body className="font-sans antialiased">
+      <body className="antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

@@ -13,6 +13,16 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 
+  /* ...keep all your other existing :root variables as they were... */
+
+  /* Workspace-only tokens (replicates the dark sidebar + light gray chat panel) */
+  --workspace-shell: oklch(0.145 0 0); /* Outer frame & sidebar (near-black) */
+  --workspace-shell-fg: oklch(0.985 0 0); /* White text in sidebar */
+  --chat-bg: oklch(0.92 0 0); /* Main chat panel (~#E5E5E5) */
+  --chat-card: oklch(0.96 0 0); /* Prompt box & suggestion cards */
+  --chat-foreground: oklch(0.145 0 0); /* Dark text inside chat panel */
+  --chat-muted: oklch(0.45 0 0); /* Subtitle text inside chat panel */
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
 
@@ -60,6 +70,16 @@
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
 
+  /* ...keep all your other existing .dark variables as they were... */
+
+  /* Workspace-only tokens (dark sidebar + elevated dark charcoal chat panel) */
+  --workspace-shell: oklch(0.11 0 0); /* Deep black outer frame & sidebar */
+  --workspace-shell-fg: oklch(0.985 0 0); /* Light text in sidebar */
+  --chat-bg: oklch(0.18 0 0); /* Elevated dark gray chat panel */
+  --chat-card: oklch(0.23 0 0); /* Input box & suggestion cards */
+  --chat-foreground: oklch(0.96 0 0); /* Light text inside chat panel */
+  --chat-muted: oklch(0.65 0 0); /* Subtitle text inside chat panel */
+
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
 
@@ -102,8 +122,16 @@
 
 /* Tailwind theme mappings */
 @theme inline {
+  --color-workspace-shell: var(--workspace-shell);
+  --color-workspace-shell-fg: var(--workspace-shell-fg);
+  --color-chat-bg: var(--chat-bg);
+  --color-chat-card: var(--chat-card);
+  --color-chat-foreground: var(--chat-foreground);
+  --color-chat-muted: var(--chat-muted);
+
   --font-manrope: var(--font-manrope);
   --font-inter: var(--font-inter);
+  --font-geist: var(--font-geist);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js"
 import axios from "axios"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import Sidebar from "./_components/sidebar/sidebar"
 
 export default function WorkspaceLayout({
   children,
@@ -14,6 +15,7 @@ export default function WorkspaceLayout({
   const [user, setUser] = useState<User | null>(null)
   const navigate = useRouter()
 
+  // get user
   useEffect(() => {
     const getUser = async () => {
       const { data, error } = await supabase.auth.getUser()
@@ -40,6 +42,7 @@ export default function WorkspaceLayout({
     getUser()
   }, [])
 
+  // get conversations
   useEffect(() => {
     const getExistingConversations = async () => {
       if (user) {
@@ -65,24 +68,27 @@ export default function WorkspaceLayout({
     getExistingConversations()
   }, [user])
 
-  const handleLogout = () => {
-    supabase.auth.signOut()
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+      console.error("Failed to sign out:", error.message)
+      return false
+    }
+
     navigate.push("/")
     setUser(null)
+    return true
   }
 
   return (
-    <div>
-      <h1>Conversation Page</h1>
-      <div>Email - {user?.email}</div>
-      {user && (
-        <div>
-          <button className="border px-2 py-1" onClick={handleLogout}>
-            Logout
-          </button>
+    <div className="h-dvh overflow-hidden bg-workspace-shell text-workspace-shell-fg">
+      <div className="relative flex h-full p-4 pl-2">
+        <Sidebar user={user} onLogout={handleLogout} />
+        <div className="w-full rounded-2xl bg-chat-bg text-chat-foreground">
+          {children}
         </div>
-      )}
-      {children}
+      </div>
     </div>
   )
 }
