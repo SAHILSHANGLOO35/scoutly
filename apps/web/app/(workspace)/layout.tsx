@@ -83,9 +83,9 @@ export default function WorkspaceLayout({
 
   return (
     <div className="h-dvh overflow-hidden bg-workspace-shell text-workspace-shell-fg">
-      <div className="relative flex h-full p-4 pl-2">
+      <div className="relative flex h-full p-0 sm:p-4 sm:pl-2">
         <Sidebar user={user} onLogout={handleLogout} />
-        <div className="w-full rounded-2xl bg-chat-bg text-chat-foreground">
+        <div className="w-full rounded-none bg-chat-bg text-chat-foreground sm:rounded-2xl">
           {children}
         </div>
       </div>
