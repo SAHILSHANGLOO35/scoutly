@@ -110,7 +110,7 @@ export default function Sidebar({ user, onLogout }: SidebarProps) {
 
         {/* Collapsed Sidebar (on mobile: just the floating logo) */}
         <div
-          className={`absolute inset-y-0 left-0 flex w-10 flex-col justify-between transition-opacity duration-200 max-sm:w-13 max-sm:pt-3 max-sm:pl-3 ${
+          className={`absolute inset-y-0 left-0 flex w-10 flex-col justify-between transition-opacity duration-200 max-sm:w-13 max-sm:pt-2 max-sm:pl-3 ${
             isOpen
               ? "sm:pointer-events-none sm:invisible sm:opacity-0"
               : "sm:visible sm:opacity-100 sm:delay-100"
