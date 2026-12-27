@@ -9,6 +9,8 @@ import { PenEdit } from "@/public/icons/pen-edit"
 import SidebarItem from "./sidebar-item"
 import { RecentChats } from "./recent-chats"
 import { SidebarFooter } from "./sidebar-footer"
+import { useChatHistory } from "@/lib/chat-history"
+import { useRouter } from "next/navigation"
 
 type SidebarProps = {
   user: User | null
@@ -16,6 +18,13 @@ type SidebarProps = {
 }
 
 export default function Sidebar({ user, onLogout }: SidebarProps) {
+  const router = useRouter()
+  const {
+    conversations,
+    isLoading: isLoadingConversations,
+    error: conversationsError,
+    refreshConversations,
+  } = useChatHistory()
   // Desktop state (unchanged behaviour)
   const [isOpen, setIsOpen] = useState(true)
   // Mobile state (starts closed so the chat is full screen)
@@ -82,6 +91,7 @@ export default function Sidebar({ user, onLogout }: SidebarProps) {
               <SidebarItem
                 icon={<PenEdit className="size-4.75" />}
                 label="New Chat"
+                onClick={() => router.push("/chat")}
               />
             </div>
 
@@ -93,8 +103,32 @@ export default function Sidebar({ user, onLogout }: SidebarProps) {
 
               <div className="relative -mr-4 min-h-0 flex-1">
                 <div className="scrollbar-thin h-full space-y-1 overflow-y-auto overscroll-contain pr-4 [scrollbar-color:var(--color-neutral-700)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb:hover]:bg-neutral-500 [&::-webkit-scrollbar-track]:bg-transparent">
-                  <RecentChats title="First Scoutly Chatdkjhgfjhdfgjhsadjkgfhbjksdfglsdfg" />
-                  <RecentChats title="First Scoutly Chat" />
+                  {isLoadingConversations && conversations.length === 0 ? (
+                    <div className="h-8 animate-pulse rounded-md bg-neutral-800 px-1.25"></div>
+                  ) : conversationsError ? (
+                    <div className="px-1.25 py-2 text-xs text-neutral-500">
+                      <p>{conversationsError}</p>
+                      <button
+                        type="button"
+                        onClick={() => void refreshConversations()}
+                        className="mt-2 underline underline-offset-2 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-neutral-400"
+                      >
+                        Try again
+                      </button>
+                    </div>
+                  ) : conversations.length > 0 ? (
+                    conversations.map((conversation) => (
+                      <RecentChats
+                        key={conversation.id}
+                        title={conversation.title}
+                        link={`/chat/${encodeURIComponent(conversation.id)}`}
+                      />
+                    ))
+                  ) : (
+                    <p className="px-1.25 py-2 text-xs text-neutral-500">
+                      Your conversations will appear here.
+                    </p>
+                  )}
                 </div>
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-linear-to-t from-neutral-950/30 to-transparent" />

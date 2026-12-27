@@ -1,4 +1,4 @@
-import Link from "next/link"
+import ChatExperience from "../chat-experience"
 
 export default async function ConversationPage({
   params,
@@ -7,11 +7,5 @@ export default async function ConversationPage({
 }) {
   const { conversationId } = await params
 
-  return (
-    <main>
-      <h2>Conversation</h2>
-      <p>{conversationId}</p>
-      <Link href="/chat">Back to conversations</Link>
-    </main>
-  )
+  return <ChatExperience conversationId={conversationId} />
 }
