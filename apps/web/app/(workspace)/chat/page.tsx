@@ -60,7 +60,7 @@ export default function ChatPage() {
 
   return (
     <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-      <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col items-center justify-center px-5 py-12 text-center sm:px-8">
+      <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col items-center justify-center-safe px-5 py-4 text-center sm:px-8">
         <h1 className="text-3xl leading-tight font-medium tracking-wide sm:text-4xl">
           Hello, {displayName}
         </h1>
@@ -68,7 +68,7 @@ export default function ChatPage() {
           Let's make your research easier.
         </p>
         <p className="mt-2 max-w-xl text-sm leading-6 text-chat-muted">
-          Your personal AI assistant for documents, research, and knowledge.
+          Your personal AI assistant for web research, and knowledge.
         </p>
 
         <div className="mt-7 w-full max-w-3xl rounded-lg border border-chat-foreground/10 bg-chat-card p-3 text-left">
@@ -82,7 +82,7 @@ export default function ChatPage() {
             onChange={(event) => setQuestion(event.target.value)}
             placeholder="Ask Scoutly"
             rows={2}
-            className="max-h-40 min-h-16 w-full resize-none bg-transparent px-1 py-1 text-base leading-6 text-chat-foreground outline-none placeholder:text-chat-muted"
+            className="max-h-40 min-h-16 w-full resize-none bg-transparent px-1 py-1 text-sm leading-6 text-chat-foreground outline-none placeholder:text-chat-muted"
           />
           <div className="flex justify-end pt-2">
             <button

@@ -91,11 +91,11 @@ export default function WorkspaceLayout({
         <Sidebar user={user} onLogout={handleLogout} />
         <div className="flex min-h-0 min-w-0 flex-1 flex-col rounded-none bg-chat-bg text-chat-foreground sm:rounded-2xl">
           <div className="flex w-full shrink-0 items-center justify-between px-4 py-2">
-            <div className="flex items-center justify-center gap-1.5 text-lg leading-none font-medium">
+            <div className="hidden items-center justify-center gap-1.5 text-lg leading-none font-medium sm:flex">
               <span className="flex items-center">Scoutly 1.0</span>
               <GoChevronDown strokeWidth={1} className="shrink-0" />
             </div>
-            <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-neutral-800 text-sm font-semibold">
+            <div className="relative ml-auto flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-neutral-800 text-sm font-semibold">
               {!user ? (
                 <div className="absolute inset-0 animate-pulse rounded-md bg-neutral-700" />
               ) : avatarUrl ? (
