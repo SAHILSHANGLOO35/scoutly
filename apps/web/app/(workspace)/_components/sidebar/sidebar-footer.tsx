@@ -124,7 +124,7 @@ export const SidebarFooter = ({
         aria-busy="true"
         className="flex w-full items-center gap-3 rounded-md border border-neutral-800 bg-neutral-900/80 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_1px_2px_rgba(0,0,0,0.4)]"
       >
-        <div className="size-10 shrink-0 animate-pulse rounded-lg bg-neutral-800" />
+        <div className="size-10 shrink-0 animate-pulse rounded-md bg-neutral-800" />
         <div className="flex min-w-0 flex-1 animate-pulse flex-col gap-2">
           <div className="h-3 w-2/3 rounded bg-neutral-800" />
           <div className="h-3 w-full rounded bg-neutral-800" />
@@ -153,7 +153,7 @@ export const SidebarFooter = ({
           className={`${menuPositionClass} overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-100 shadow-[0_8px_24px_rgba(0,0,0,0.45)]`}
         >
           <div className="flex items-center gap-3 border-b border-neutral-800 px-3 py-3">
-            <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-800 text-sm font-semibold text-neutral-200">
+            <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-neutral-800 text-sm font-semibold text-neutral-200">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
@@ -218,7 +218,7 @@ export const SidebarFooter = ({
           onClick={handleToggle}
           className="flex w-full cursor-pointer items-center gap-3 rounded-md border border-neutral-800 bg-neutral-900/80 p-2 text-left text-neutral-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_1px_2px_rgba(0,0,0,0.4)] transition-all duration-200 ease-in-out hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
         >
-          <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-800 text-sm font-semibold">
+          <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-neutral-800 text-sm font-semibold">
             {avatarUrl ? (
               <img
                 src={avatarUrl}
