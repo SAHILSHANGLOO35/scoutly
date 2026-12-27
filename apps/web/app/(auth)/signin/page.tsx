@@ -150,7 +150,7 @@ export default function Signin() {
           <header className="mb-10 w-full text-center">
             <h2
               id="signin-heading"
-              className="font-(family-name:--font-geist) text-[clamp(2rem,3.2vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.045em]"
+              className="font-geist text-[clamp(2rem,3.2vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.045em]"
             >
               Welcome to Scoutly
             </h2>
